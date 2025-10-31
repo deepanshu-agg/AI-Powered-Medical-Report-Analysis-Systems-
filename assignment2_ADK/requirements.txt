@@ -1,0 +1,45 @@
+
+# Core Google AI and async frameworks
+google-generativeai
+aiohttp
+asyncio
+
+# Data processing and validation
+pydantic
+pdfplumber
+python-dotenv
+
+# Logging and monitoring
+loguru
+structlog
+
+# HTTP requests and API calls
+requests
+httpx
+
+# JSON and data handling
+orjson
+jsonschema
+
+# Date and time utilities
+python-dateutil
+
+# Type hints and annotations
+typing-extensions
+
+# Optional: For enhanced functionality
+numpy
+pandas
+
+# Development and testing
+pytest
+pytest-asyncio
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+isort>=5.12.0
+
+# Utilities
+tqdm>=4.66.0
+rich>=13.5.0
+click>=8.1.0

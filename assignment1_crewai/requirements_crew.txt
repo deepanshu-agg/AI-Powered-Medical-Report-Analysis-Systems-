@@ -1,0 +1,24 @@
+# CrewAI Multi-Agent Workflow Requirements
+crewai
+crewai-tools
+langchain
+langchain-community
+langchain-openai
+langchain-google-genai
+google-generativeai
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+pdfplumber
+requests
+python-dotenv
+pandas
+numpy
+matplotlib
+seaborn
+markdown
+lxml
+pypdf2
+fastapi
+uvicorn
+pydantic
