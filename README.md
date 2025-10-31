@@ -1,211 +1,275 @@
-# 🏥 AI-Powered Medical Report Analysis Systems
 
-## 📋 Project Overview
+# 🧠 AI-Powered Medical Report Analysis System
 
-This repository contains **two AI-powered medical report analysis systems** that transform complex PDF medical reports into easy-to-understand patient summaries. Both systems use Google's Gemini AI but with different architectures - one using CrewAI framework and another using custom async implementation.
+This project is a comprehensive **AI-driven system** designed to analyze complex medical lab reports and translate them into **simple, patient-friendly summaries**.
 
-### ✨ **What These Systems Do**
-- 📄 **Parse PDF Reports**: Extract patient info and lab values automatically
-- 🔬 **Smart Analysis**: Identify which results are normal vs concerning  
-- 👥 **Patient-Friendly**: Explain medical jargon in simple terms
-- 🏠 **Health Guidance**: Suggest safe home care and precautions
-- ✅ **Medical Validation**: Verify information using medical research
-- 📊 **Professional Reports**: Generate comprehensive medical summaries
+Developed for the course **“Generative AI Agents – Task Automation with LLM Reasoning (CSE3024)”**, this repository contains **two complete implementations**:
+
+1. **Assignment 1:** A proof-of-concept multi-agent system built with the **CrewAI** framework.
+2. **Assignment 2:** A production-ready system built using **Google’s Agent Development Kit (ADK)**, featuring persistent memory and advanced tools.
 
 ---
 
-## 🚀 Quick Start
+## 🎯 Project Objective
 
-### **What You Need**
-- Python 3.12+
-- Google Gemini API key ([Get one here](https://ai.google.dev/))
-- A PDF medical report to analyze
+Patients often struggle to understand their **medical lab reports** because they contain complex medical terminology, abbreviations, and numerical data.
 
-### **Setup Instructions**
+This project aims to solve that by creating an **AI-powered “medical translator”** that reads medical reports (PDFs) and produces clear, **human-readable summaries** that explain the test results and suggest safe, informative insights.
 
-1. **Create API Key File**:
-```bash
-# Create .env file in root directory
-echo "GEMINI_API_KEY=your_actual_api_key" > .env
+---
+
+## ✨ Key Features
+
+* 🧾 **PDF Report Parsing:** Extracts text and structured tables from medical PDF reports.
+* 🤖 **Multi-Agent Workflow:** A team of AI agents (Parser, Interpreter, Summarizer, Validator, etc.) collaborates on analysis.
+* 💬 **Patient-Friendly Summaries:** Translates complex results into simple, non-technical language.
+* 🔍 **Evidence-Based Validation:** Uses trusted tools like **PubMed** and **Serper (Google Search)** for reliable medical references.
+* 🧠 **Persistent Memory (V2):** Stores patient data in an **SQLite** database to recall past history and context.
+* 🛠️ **Custom Tools (V2):** Includes `SymptomMapper` for detailed symptom understanding and `HealthLogger` for transparent tracking.
+* 📄 **Dual Output:** Generates both a **Markdown summary** for patients and a **JSON file** for structured analytics.
+
+---
+
+## 🏗️ System Architecture
+
+This project has **two implementations**, representing different development stages.
+
+---
+
+### 🔹 Assignment 1: Proof-of-Concept (CrewAI)
+
+This version is an early prototype that demonstrates the **multi-agent concept** using the CrewAI framework.
+
+#### **Workflow Overview**
+
+1. A user uploads a **PDF medical report**.
+2. The report is processed by six specialized agents sequentially or in parallel.
+3. The system produces a **Markdown summary** explaining the findings.
+
+#### **Agents Used**
+
+1. File Parser Agent
+2. Medical Interpreter Agent
+3. Summarizer Agent
+4. Remedy Advisor Agent
+5. Precaution Planner Agent
+6. Validator Agent
+
+---
+
+### 🔹 Assignment 2: Production-Ready System (Google ADK)
+
+This version is built using **Google’s Agent Development Kit (ADK)** and focuses on scalability, intelligence, and reliability.
+
+#### **Key Enhancements**
+
+* 🧠 **Persistent Patient Memory:** Maintains a database of patients’ historical data for contextual insights.
+* 🔧 **SymptomMapper Tool:** Deepens understanding of reported symptoms using AI reasoning.
+* 📊 **HealthLogger:** Tracks every agent’s operation for auditability and debugging.
+* ⚙️ **Asynchronous Execution:** Uses `asyncio` for faster, concurrent processing.
+
+---
+
+## 🛠️ Technology Stack
+
+| Feature          | Assignment 1 (CrewAI) | Assignment 2 (Google ADK)   |
+| ---------------- | --------------------- | --------------------------- |
+| **Framework**    | `crewai`              | `google.generativeai` (ADK) |
+| **Execution**    | Sequential / Parallel | Async (`asyncio`)           |
+| **PDF Parsing**  | `pdfplumber`          | `pdfplumber`                |
+| **Web Search**   | Serper API            | Serper API (Async)          |
+| **Medical Data** | PubMed API            | PubMed API (Async)          |
+| **Database**     | None                  | `sqlite3`                   |
+| **Logging**      | `print` statements    | `loguru` (HealthLogger)     |
+| **Env Config**   | `python-dotenv`       | `python-dotenv`             |
+
+---
+
+## 📂 Directory Structure
+
+### **Assignment 1: CrewAI**
+
+```
+assignment1_crewai/
+├── main.py
+├── agents.py
+├── medical_report_deepanshu.pdf
+├── config/
+│   ├── __init__.py
+│   └── config.py
+├── reports/
+│   └── medical_summary_...md
+├── tools/
+│   ├── pdf_parser_tool.py
+│   ├── pubmed_tool.py
+│   └── serper_search_tool.py
+└── workflows/
+    └── medical_workflow.py
 ```
 
-2. **Choose Your System**:
+---
 
-#### **🤖 Option 1: CrewAI Multi-Agent System**
-```bash
-cd assignment1_crewai
-source ../crewenv/Scripts/activate
-pip install -r ../requirements_crew.txt
-python main.py
-# Just press Enter to use the sample report
+### **Assignment 2: Google ADK**
+
+```
+assignment2_google_adk/
+├── main.py
+├── agents.py
+├── workflow.py
+├── reporting.py
+├── requirements.txt
+├── config/
+│   └── config.py
+├── data/
+│   ├── medical_report_deepanshu.pdf
+│   └── patient_memory.db
+├── logs/
+│   └── health_workflow.log
+├── memory/
+│   └── simple_memory.py
+├── reports/
+│   ├── ..._analysis.json
+│   └── ..._summary.md
+└── tools/
+    ├── health_logger_tool.py
+    ├── pdf_parser_tool.py
+    ├── pubmed_tool.py
+    ├── serper_tool.py
+    └── symptom_mapper_tool.py
 ```
 
-#### **⚡ Option 2: Google ADK Async System**  
+---
+
+## 🚀 Getting Started
+
+### **1. Prerequisites**
+
+* Python **3.10+**
+* API access for:
+
+  * Google (Gemini)
+  * Serper
+  * PubMed (optional)
+
+---
+
+### **2. Installation**
+
+#### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/medical-report-analysis.git
+cd medical-report-analysis
+```
+
+#### For Assignment 1 (CrewAI)
+
+```bash
+pip install crewai python-dotenv pdfplumber requests
+```
+
+#### For Assignment 2 (Google ADK)
+
 ```bash
 cd assignment2_google_adk
-source adkenv/Scripts/activate
 pip install -r requirements.txt
-python main.py
-# Enter patient details when prompted
 ```
 
 ---
 
-## 🤖 Assignment 1: CrewAI Multi-Agent System
+### **3. Environment Variables**
 
-### **How It Works**
-Uses 6 specialized AI agents that work together like a medical team:
+Create a `.env` file in the respective folder.
 
-1. **📄 File Parser** - Extracts data from PDF reports
-2. **🔬 Medical Interpreter** - Analyzes lab results 
-3. **👥 Patient Communicator** - Explains findings in simple terms
-4. **🏠 Home Care Advisor** - Suggests safe remedies
-5. **⚠️ Safety Planner** - Identifies warning signs
-6. **✅ Medical Validator** - Checks information against research
+#### Assignment 1
 
-### **What You Get**
-- Comprehensive medical report in easy-to-read format
-- Clear explanation of normal vs abnormal results
-- Safe home care suggestions
-- Important safety precautions
-- Medical research validation
+```bash
+GEMINI_API_KEY="YOUR_GOOGLE_GEMINI_API_KEY"
+SERPER_API_KEY="YOUR_SERPER_API_KEY"
+PUBMED_API_KEY="YOUR_PUBMED_API_KEY"
+```
+
+#### Assignment 2
+
+```bash
+GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
+SERPER_API_KEY="YOUR_SERPER_API_KEY"
+```
 
 ---
 
-## ⚡ Assignment 2: Google ADK Async System
+## ▶️ How to Run
 
-### **Key Features**
-- **🏃 Super Fast**: Uses async processing for better performance
-- **💾 Patient Memory**: Remembers patient history across visits
-- **🎯 Smart Symptoms**: AI analyzes symptoms and urgency level
-- **📊 Dual Reports**: Technical JSON + user-friendly summary
+### **Assignment 1 (CrewAI)**
 
-### **What Makes It Special**
-- Tracks patients over time with database storage
-- Provides urgency assessment (Low/Medium/High/Urgent)
-- Faster processing with parallel operations
-- Professional logging and monitoring
+```bash
+cd assignment1_crewai
+python main.py
+```
+
+* Enter the path to your medical report (or press Enter to use the sample file).
+* The output summary will be saved in the `reports/` directory as a Markdown file.
+
+---
+
+### **Assignment 2 (Google ADK)**
+
+```bash
+cd assignment2_google_adk
+python main.py
+```
+
+You will be asked to input:
+
+* Patient Name
+* Mobile Number
+* Symptoms (comma-separated)
+* PDF File Path
+* Age & Gender (optional)
+
+The system will:
+
+1. Check if the patient exists in `patient_memory.db`.
+2. Use previous history if available.
+3. Generate two output files:
+
+   * `reports/..._analysis.json`
+   * `reports/..._summary.md`
+4. Logs will be recorded in `logs/health_workflow.log`.
 
 ---
 
 ## 📋 Sample Output
 
-Both systems generate professional medical reports like this:
+The AI-generated **Markdown report** includes:
 
-```
-# Medical Lab Report Summary
-
-## 📋 Patient Information
-- Name: Mr. Deepanshu Aggarwal
-- Age: 19 years, Gender: M
-
-## 🔬 Lab Results
-| Test | Value | Status |
-|------|-------|--------|
-| C-Reactive Protein | 76.89 mg/L | ⚠️ High |
-| Hemoglobin | 14.3 gm/dL | ✅ Normal |
-
-## 📊 What This Means
-Your C-Reactive Protein is high, which suggests inflammation 
-in your body. This could indicate an infection...
-
-## 🏠 What You Can Do
-- Stay hydrated with plenty of water
-- Get adequate rest (7-9 hours sleep)
-- Eat nutritious foods...
-
-## 🚨 When to See a Doctor
-Contact your doctor if you experience...
-```
+* **Patient Details:** Name, Age, Gender, Doctor
+* **Lab Results Table:** Each test with its value, range, and interpretation
+* **Summary:** Explains what results mean in simple terms
+* **Precautions & Home Care:** Practical and safe recommendations
+* **References:** PubMed links validating information
+* **Disclaimer:** Clear notice that the report is not medical advice
 
 ---
 
-## 🛠️ System Comparison
+## ⚠️ Medical Disclaimer
 
-| Feature | CrewAI System | Google ADK System |
-|---------|---------------|-------------------|
-| **Best For** | Complex analysis, research validation | High-speed processing, patient tracking |
-| **Speed** | Moderate | Very Fast |
-| **Memory** | No patient history | Remembers patient data |
-| **Reports** | Single detailed report | Two formats (technical + simple) |
-| **Complexity** | Framework handles everything | Custom built for performance |
+> This report is generated by an **AI-based system** for informational purposes only.
+> It is **not a substitute for professional medical advice, diagnosis, or treatment**.
+> Always consult a qualified healthcare provider regarding your medical condition.
 
 ---
 
-## 🔧 Troubleshooting
+## 🧾 License
 
-### **Common Issues**
-
-**❌ "Missing API Key"**
-- Make sure you created the `.env` file with your Gemini API key
-
-**❌ "Module not found"**  
-- Activate the virtual environment first
-- Run `pip install -r requirements.txt`
-
-**❌ "PDF not found"**
-- Check the file path is correct
-- Use the sample file: `medical_report_deepanshu.pdf`
-
-**❌ "API request failed"**
-- Check your internet connection
-- Verify your API key is valid
+This project was created as part of the **BML Munjal University (CSE3024)** coursework.
+It is intended for **academic and educational use only**.
 
 ---
 
-## ⚠️ Important Medical Disclaimer
+## 👨‍💻 Author
 
-> **🚨 MEDICAL NOTICE**: These AI systems are for **educational purposes only**. 
-> They are **NOT medical devices** and should **never replace professional medical advice**. 
-> Always consult qualified healthcare providers for medical decisions.
+**Deepanshu Aggarwal (220660)**
 
----
-
-## 📚 What's Inside
-
-### **Assignment 1 Structure**
-```
-assignment1_crewai/
-├── main.py                    # Run this to start
-├── agents.py                  # AI agents definitions  
-├── config/config.py          # Settings
-├── tools/                    # PDF, web search, PubMed tools
-├── workflows/                # Agent coordination
-└── reports/                  # Generated summaries
-```
-
-### **Assignment 2 Structure**  
-```
-assignment2_google_adk/
-├── main.py                    # Run this to start
-├── agents.py                  # AI services
-├── workflow.py               # Processing pipeline
-├── data/patient_memory.db    # Patient database
-├── tools/                    # Async processing tools
-└── reports/                  # JSON + Markdown outputs
-```
 
 ---
-
-## 🌟 Key Features
-
-✨ **Smart AI Analysis** - Understands complex medical reports  
-🔒 **Safety First** - Multiple medical disclaimers and warnings  
-📊 **Professional Output** - Hospital-quality report formatting  
-🏃 **Fast Processing** - Efficient analysis in seconds  
-💾 **Data Security** - All patient data stays on your computer  
-🔍 **Research Backed** - Validates findings with medical literature  
-
----
-
-## 🎓 Academic Project
-
-**Developed by**: Deepanshu Aggarwal  
-**Course**: Agents AI - Semester 7  
-**Institution**: BMU B.Tech Program  
-
-This project demonstrates advanced AI concepts including multi-agent systems, async programming, medical data processing, and patient safety considerations.
-
----
-
-*Built with ❤️ for better healthcare through AI*
